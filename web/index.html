@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NL2SQL workbench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">SQL</span>
+      <div><h1>NL2SQL workbench</h1><p>Ask your database in plain English</p></div>
+    </div>
+    <div class="seg" role="group" aria-label="Data source">
+      <button type="button" data-mode="sample" aria-pressed="true">Sample database</button>
+      <button type="button" data-mode="user" aria-pressed="false">My data</button>
+    </div>
+  </header>
+
+  <main class="cols">
+    <aside class="col">
+      <section class="card fill">
+        <h2>Schema</h2>
+        <div id="schema" class="schema"></div>
+      </section>
+    </aside>
+
+    <section class="col">
+      <section class="card">
+        <h2>Ask a question</h2>
+        <textarea id="q" rows="3" spellcheck="false" aria-label="Your question"></textarea>
+        <div class="row">
+          <button id="run" type="button" class="btn primary">Run query</button>
+          <span class="hint">Ctrl + Enter</span>
+        </div>
+        <div id="chips" class="chips" aria-label="Example questions"></div>
+      </section>
+
+      <section class="card" id="dataCard" hidden>
+        <h2>Your table</h2>
+        <textarea id="paste" class="mono" rows="6" spellcheck="false" aria-label="Table data" placeholder="Paste rows copied from Excel or a CSV file. First row must be the column names."></textarea>
+        <div class="row">
+          <button id="load" type="button" class="btn secondary">Load table</button>
+          <label class="btn ghost" for="file">Upload CSV</label>
+          <input id="file" type="file" accept=".csv,.tsv,.txt" hidden>
+          <button id="example" type="button" class="btn ghost">Use example data</button>
+        </div>
+        <p id="loadStatus" class="status" role="status"></p>
+      </section>
+
+      <section class="card fill" id="pipeCard">
+        <div class="card-head">
+          <h2>Pipeline</h2>
+          <button id="pipeBtn" type="button" class="btn secondary small" aria-pressed="false">Show pipeline</button>
+        </div>
+        <div id="pipe" class="pipe"></div>
+      </section>
+    </section>
+
+    <section class="col">
+      <section class="card" id="sqlCard">
+        <div class="card-head">
+          <h2>Generated SQL</h2>
+          <button id="copy" type="button" class="btn ghost small" hidden>Copy</button>
+        </div>
+        <div id="sqlBox"></div>
+      </section>
+
+      <section class="card fill">
+        <div class="card-head">
+          <h2>Result</h2>
+          <span id="meta" class="meta"></span>
+        </div>
+        <div id="result" class="result"></div>
+      </section>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
